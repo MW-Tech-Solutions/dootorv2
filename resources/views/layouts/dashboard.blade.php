@@ -79,24 +79,7 @@
     <aside class="bg-white border-end d-none d-md-flex flex-column flex-shrink-0 p-3 h-100" style="width: 280px; z-index: 1040; overflow-y: auto;">
         <div class="mb-4 px-3">
             <a href="{{ route('home') }}" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
-                @if($settings && $settings->logo_url)
-                    <img src="{{ app_file_url($settings->logo_url) }}" alt="Logo" class="rounded" style="height: 32px; width: 32px; object-fit: contain;">
-                @else
-                    <svg width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1">
-                        <!-- Stylized D (Gold) -->
-                        <path d="M20 20C40 20 52 32 52 50C52 68 40 80 20 80C14 80 14 74 14 74V26C14 26 14 20 20 20Z" fill="url(#goldLogoDash)" />
-                        <path d="M28 32C38 32 44 40 44 50C44 60 38 68 28 68V32Z" fill="#FFFFFF" />
-                        <!-- Stylized E (Dark Green) -->
-                        <path d="M50 24H80V35H64V44H76V53H64V63H80V74H50V24Z" fill="#004225" />
-                        <defs>
-                            <linearGradient id="goldLogoDash" x1="14" y1="20" x2="52" y2="80" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#FFE57F" />
-                                <stop offset="50%" stop-color="#D4AF37" />
-                                <stop offset="100%" stop-color="#AA820A" />
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                @endif
+                @include('partials.brand-logo', ['size' => 32])
                 <span class="fw-bold text-dark tracking-tight" style="font-size: 14.5px;">{{ $settings->platform_name ?? 'DOOTOR ENTERPRISES' }}</span>
             </a>
         </div>
@@ -143,24 +126,7 @@
                     <!-- Client Mobile Brand Header (Exact match to screenshot) -->
                     <div class="d-flex align-items-center gap-2 d-md-none">
                         <a href="{{ route('client.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
-                            @if($settings && $settings->logo_url)
-                                <img src="{{ app_file_url($settings->logo_url) }}" alt="Logo" class="rounded" style="height: 30px; width: 30px; object-fit: contain;">
-                            @else
-                                <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1">
-                                    <!-- Stylized D (Gold) -->
-                                    <path d="M20 20C40 20 52 32 52 50C52 68 40 80 20 80C14 80 14 74 14 74V26C14 26 14 20 20 20Z" fill="url(#goldLogoNavMobile)" />
-                                    <path d="M28 32C38 32 44 40 44 50C44 60 38 68 28 68V32Z" fill="#FFFFFF" />
-                                    <!-- Stylized E (Dark Green) -->
-                                    <path d="M50 24H80V35H64V44H76V53H64V63H80V74H50V24Z" fill="#004225" />
-                                    <defs>
-                                        <linearGradient id="goldLogoNavMobile" x1="14" y1="20" x2="52" y2="80" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#FFE57F" />
-                                            <stop offset="50%" stop-color="#D4AF37" />
-                                            <stop offset="100%" stop-color="#AA820A" />
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                            @endif
+                            @include('partials.brand-logo', ['size' => 30])
                             <span class="fw-bolder text-dark tracking-tight text-uppercase" style="font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;">{{ $settings->platform_name ?? 'DOOTOR ENTERPRISES' }}</span>
                         </a>
                     </div>
@@ -382,24 +348,7 @@
 <div class="offcanvas offcanvas-start bg-light border-0" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel" style="width: 280px; z-index: 1060 !important;">
     <div class="offcanvas-header border-bottom border-light">
         <h5 class="offcanvas-title d-flex align-items-center gap-2 text-dark" id="mobileSidebarLabel">
-            @if($settings && $settings->logo_url)
-                <img src="{{ app_file_url($settings->logo_url) }}" alt="Logo" class="rounded" style="height: 28px; width: 28px; object-fit: contain;">
-            @else
-                <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1">
-                    <!-- Stylized D (Gold) -->
-                    <path d="M20 20C40 20 52 32 52 50C52 68 40 80 20 80C14 80 14 74 14 74V26C14 26 14 20 20 20Z" fill="url(#goldLogoDashMobile)" />
-                    <path d="M28 32C38 32 44 40 44 50C44 60 38 68 28 68V32Z" fill="#FFFFFF" />
-                    <!-- Stylized E (Dark Green) -->
-                    <path d="M50 24H80V35H64V44H76V53H64V63H80V74H50V24Z" fill="#004225" />
-                    <defs>
-                        <linearGradient id="goldLogoDashMobile" x1="14" y1="20" x2="52" y2="80" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFE57F" />
-                            <stop offset="50%" stop-color="#D4AF37" />
-                            <stop offset="100%" stop-color="#AA820A" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-            @endif
+            @include('partials.brand-logo', ['size' => 28])
             <span class="fw-bold">{{ $settings->platform_name ?? 'DOOTOR ENTERPRISES' }}</span>
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>

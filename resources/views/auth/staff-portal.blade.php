@@ -28,22 +28,7 @@
     <!-- Top Bar -->
     <div class="container d-flex justify-content-between align-items-center mb-4">
         <a href="{{ route('home') }}" class="d-inline-flex align-items-center gap-2 text-decoration-none text-white">
-            @if($settings && $settings->logo_url)
-                <img src="{{ asset($settings->logo_url) }}" alt="Logo" class="rounded" style="height: 40px; width: 40px; object-fit: contain;">
-            @else
-                <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 20C40 20 52 32 52 50C52 68 40 80 20 80C14 80 14 74 14 74V26C14 26 14 20 20 20Z" fill="url(#goldStaffLogo)" />
-                    <path d="M28 32C38 32 44 40 44 50C44 60 38 68 28 68V32Z" fill="#001a0c" />
-                    <path d="M50 24H80V35H64V44H76V53H64V63H80V74H50V24Z" fill="#2E7D32" />
-                    <defs>
-                        <linearGradient id="goldStaffLogo" x1="14" y1="20" x2="52" y2="80" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFE57F" />
-                            <stop offset="50%" stop-color="#D4AF37" />
-                            <stop offset="100%" stop-color="#AA820A" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-            @endif
+            @include('partials.brand-logo', ['size' => 40, 'darkBg' => true])
             <div>
                 <div class="fw-bold text-white lh-1">{{ $settings->platform_name ?? 'DOOTOR ENTERPRISES' }}</div>
                 <small class="text-warning" style="font-size: 11px;">Authorized Staff &amp; Operations Portal</small>

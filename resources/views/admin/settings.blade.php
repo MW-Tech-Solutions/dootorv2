@@ -121,9 +121,9 @@
 
                 <div class="mb-4">
                     <label for="logo_file" class="form-label small fw-semibold">Upload Platform Logo</label>
-                    @if($settings->logo_url)
+                    @if($settings->logo_url && app_file_exists($settings->logo_url))
                     <div class="mb-2 d-flex align-items-center gap-3 p-2.5 border rounded-3 bg-light">
-                        <img src="{{ asset($settings->logo_url) }}" alt="Current Logo" class="rounded" style="max-height: 42px; max-width: 140px; object-fit: contain;">
+                        <img src="{{ app_file_url($settings->logo_url) }}" alt="Current Logo" class="rounded" style="max-height: 42px; max-width: 140px; object-fit: contain;">
                         <span class="small text-success fw-medium"><i class="bi bi-check-circle-fill me-1"></i> Current Logo Active</span>
                     </div>
                     @endif

@@ -347,7 +347,7 @@ class AdminController extends Controller
             'priority' => ['nullable', 'integer', 'min:0'],
             'required_documents' => ['nullable', 'array'],
             'custom_fields' => ['nullable', 'array'],
-            'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg,gif,bmp', 'max:15360'],
+            'image' => ['nullable', 'file', 'extensions:jpg,jpeg,png,webp,svg,gif,bmp', 'max:15360'],
         ]);
 
         if (!empty($data['parent_id'])) {
@@ -400,7 +400,7 @@ class AdminController extends Controller
             'priority' => ['nullable', 'integer', 'min:0'],
             'required_documents' => ['nullable', 'array'],
             'custom_fields' => ['nullable', 'array'],
-            'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg,gif,bmp', 'max:15360'],
+            'image' => ['nullable', 'file', 'extensions:jpg,jpeg,png,webp,svg,gif,bmp', 'max:15360'],
             'remove_image' => ['nullable', 'boolean'],
         ]);
 
@@ -475,7 +475,7 @@ class AdminController extends Controller
             'platform_name' => ['nullable', 'string', 'max:255'],
             'company_name' => ['nullable', 'string', 'max:255'],
             'logo_url' => ['nullable', 'string', 'max:2048'],
-            'logo_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,gif,svg,webp', 'max:5120'],
+            'logo_file' => ['nullable', 'file', 'extensions:png,jpg,jpeg,gif,svg,webp', 'max:5120'],
             'brand_template' => ['nullable', Rule::in(['classic', 'editorial', 'compact', 'showcase'])],
             'brand_theme' => ['nullable', Rule::in(['light', 'dark'])],
             'brand_color_palette' => ['nullable', Rule::in(['default', 'blue', 'green', 'purple', 'red', 'orange', 'yellow', 'teal'])],
@@ -486,7 +486,7 @@ class AdminController extends Controller
             'hero_badge_text' => ['nullable', 'string', 'max:255'],
             'hero_title' => ['nullable', 'string', 'max:255'],
             'hero_subtitle' => ['nullable', 'string'],
-            'hero_bg_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,gif,webp', 'max:10240'],
+            'hero_bg_file' => ['nullable', 'file', 'extensions:png,jpg,jpeg,gif,webp', 'max:10240'],
             'hero_glass_style' => ['nullable', Rule::in(['light_glass', 'dark_glass', 'emerald_glass', 'subtle_glass'])],
             'remove_hero_bg' => ['nullable', 'boolean'],
             'default_currency' => ['nullable', 'string', 'max:10'],
@@ -1662,7 +1662,7 @@ class AdminController extends Controller
             'phone' => ['nullable', 'string', 'max:50'],
             'country' => ['nullable', 'string', 'max:255'],
             'state' => ['nullable', 'string', 'max:255'],
-            'avatar' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
+            'avatar' => ['nullable', 'file', 'extensions:png,jpg,jpeg,webp', 'max:5120'],
         ]);
 
         if ($request->hasFile('avatar')) {

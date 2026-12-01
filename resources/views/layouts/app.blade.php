@@ -556,8 +556,8 @@
     <div id="appPreloader" class="app-preloader">
         <div class="preloader-content">
             <div class="preloader-logo-wrap">
-                @if(!empty($logoUrl))
-                    <img src="{{ app_file_url($logoUrl) }}" alt="DOOTOR Logo" class="preloader-logo-img" onerror="this.onerror=null; this.src='/icons/icon-192x192.png'; this.onerror=function(){ this.style.display='none'; document.getElementById('preloaderSvgFallback').style.display='block'; };">
+                @if(!empty($logoUrl) && app_file_exists($logoUrl))
+                    <img src="{{ app_file_url($logoUrl) }}" alt="DOOTOR Logo" class="preloader-logo-img" onerror="this.style.display='none'; document.getElementById('preloaderSvgFallback').style.display='block';">
                     <svg id="preloaderSvgFallback" width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
                         <path d="M20 20C40 20 52 32 52 50C52 68 40 80 20 80C14 80 14 74 14 74V26C14 26 14 20 20 20Z" fill="url(#goldLogoPreload)" />
                         <path d="M28 32C38 32 44 40 44 50C44 60 38 68 28 68V32Z" fill="#FFFFFF" />
@@ -571,8 +571,7 @@
                         </defs>
                     </svg>
                 @else
-                    <img src="/icons/icon-192x192.png" alt="DOOTOR Logo" class="preloader-logo-img" onerror="this.style.display='none'; document.getElementById('preloaderSvgFallback').style.display='block';">
-                    <svg id="preloaderSvgFallback" width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                    <svg id="preloaderSvgFallback" width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 20C40 20 52 32 52 50C52 68 40 80 20 80C14 80 14 74 14 74V26C14 26 14 20 20 20Z" fill="url(#goldLogoPreload)" />
                         <path d="M28 32C38 32 44 40 44 50C44 60 38 68 28 68V32Z" fill="#FFFFFF" />
                         <path d="M50 24H80V35H64V44H76V53H64V63H80V74H50V24Z" fill="#FFFFFF" />
@@ -786,7 +785,9 @@
     <div id="pwaInstallBanner" class="position-fixed start-50 translate-middle-x px-3" style="bottom: 74px; z-index: 999998; max-width: 480px; width: 94%; display: none;">
         <div class="card border-0 shadow-lg p-2.5 rounded-4 bg-white" style="border: 1px solid rgba(0,66,37,0.15) !important;">
             <div class="d-flex align-items-center gap-2.5">
-                <img src="/icons/icon-192x192.png" alt="App Icon" class="rounded-3 shadow-sm flex-shrink-0" style="width: 42px; height: 42px; object-fit: contain; background: #004225;">
+                <div class="rounded-3 shadow-sm flex-shrink-0 d-flex align-items-center justify-content-center p-1" style="width: 42px; height: 42px; background: #004225;">
+                    @include('partials.brand-logo', ['size' => 34, 'darkBg' => true, 'alt' => 'App Icon'])
+                </div>
                 <div class="flex-grow-1 min-w-0">
                     <h6 class="fw-bold mb-0 text-dark" style="font-size: 13.5px;">Install DOOTOR App</h6>
                     <span class="text-secondary small d-block" style="font-size: 11px;">Instant launch &amp; full screen without URL bar</span>
